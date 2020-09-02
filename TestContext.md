@@ -33,8 +33,7 @@ class AssertionError extends Error {
     timeout: number;
 
     /**
-     * Whether to print entire errors or just error messages
-     * (used by `this.throw`)
+     * Whether to print detailed error info
      * @default true
      */
     verbose: boolean;
