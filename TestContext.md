@@ -3,14 +3,14 @@
 ```ts
 class AssertionError extends Error {
 }
-interface TestContextOptions {
+type TestContextOptions = Partial<{
     timeout: number;
     verbose: boolean;
-}
+}>;
 
 /**
  * (Usually created internally and passed to test case callbacks)
- */class TestContext implements TestContextOptions {
+ */class TestContext implements Required<TestContextOptions> {
 
     /**
      * Assert there are not more pending labels in the given context
@@ -21,7 +21,7 @@ class AssertionError extends Error {
     /**
      * @param options Default context options
      */
-    constructor(options?: Partial<TestContextOptions> | null);
+    constructor(options?: TestContextOptions | null);
 
     /**
      * Maximum timeout in milliseconds
