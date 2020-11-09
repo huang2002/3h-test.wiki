@@ -100,6 +100,12 @@ class AssertionError extends Error {
     assertShallowEqual(value: unknown, expected: unknown, message?: string): void;
 
     /**
+     * Assert `value` and `expected` are equal in JSON format
+     * (using `JSON.stringify` & `Utils.compare` internally)
+     */
+    assertJSONEqual(value: unknown, expected: unknown, message?: string): void;
+
+    /**
      * Assert the given callback to throw a specific type of error
      * (when `errorType` is a string, assert the type of the raised error
      * equals `errorType`; otherwise, assert the raised error is
