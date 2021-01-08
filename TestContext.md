@@ -5,7 +5,6 @@ class AssertionError extends Error {
 }
 type TestContextOptions = Partial<{
     timeout: number;
-    verbose: boolean;
 }>;
 
 /**
@@ -31,12 +30,6 @@ class AssertionError extends Error {
      * @default 5000
      */
     timeout: number;
-
-    /**
-     * Whether to print detailed error info
-     * @default true
-     */
-    verbose: boolean;
 
     /**
      * Whether the test case is finished
@@ -98,6 +91,12 @@ class AssertionError extends Error {
      * (using `Utils.compare` internally)
      */
     assertShallowEqual(value: unknown, expected: unknown, message?: string): void;
+
+    /**
+     * Assert `value` and `expected` are deeply equal
+     * (using `Utils.compareDeeply` internally)
+     */
+    assertDeepEqual(value: unknown, expected: unknown, message?: string): void;
 
     /**
      * Assert `value` and `expected` are equal in JSON format
