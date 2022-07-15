@@ -1,29 +1,45 @@
 # test
 
 ```ts
+/**
+ * Type of test case callbacks.
+ */
 type TestCaseCallback = (context: TestContext) => void;
-interface TestCaseDescription {
+
+/**
+ * Type of test case descriptions.
+ */
+interface TestCaseDescription {
     options: TestContextOptions;
     callback: TestCaseCallback;
 }
-interface TestCases {
+
+/**
+ * Type of test cases.
+ */
+interface TestCases {
     [name: string]: TestCaseCallback | TestCaseDescription;
 }
-type TestOptions = Partial<{
+
+/**
+ * Type of test options.
+ */
+type TestOptions = Partial<{
     /**
-     * Default options for test contexts
+     * Default options for test contexts.
      */
     defaultOptions: TestContextOptions | null;
     /**
-      * Whether to print more info
+      * Whether to print detailed info.
       * @default true
       */
     verbose: boolean;
 }>;
 
 /**
- * Run given tests and print results to console
- * (note that the options in the test case description
- * will override the default options directly)
- */const test: (options: TestOptions | null, testCases: TestCases) => Promise<void>;
+ * Run the given tests and print results to console.
+ * (Note that the options in the test case description
+ * will override the default options.)
+ */
+const test: (options: TestOptions | null, testCases: TestCases) => Promise<void>;
 ```
