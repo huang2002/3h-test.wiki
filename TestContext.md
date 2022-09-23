@@ -119,7 +119,7 @@ class TestContext implements Required<TestContextOptions> {
      * equals `errorType`; otherwise, assert the raised error is
      * an instance of `errorType`.)
      */
-    expectThrow<T extends any[], U>(errorType: Function | string, callback: (this: U, ...args: T) => any, args?: T, thisArg?: U): void;
+    expectThrow<T extends any[], U>(errorType: Function | string, callback: (this: U, ...args: T) => any, args?: T, thisArg?: U, errorCallback?: (error: unknown) => void): void;
 
     /**
      * Set up pending check.
