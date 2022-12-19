@@ -4,7 +4,7 @@
 /**
  * Type of test case callbacks.
  */
-type TestCaseCallback = (context: TestContext) => void;
+type TestCaseCallback = (context: TestContext) => void | PromiseLike<void>;
 
 /**
  * Type of test case descriptions.
