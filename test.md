@@ -34,6 +34,15 @@ type TestOptions = Partial<{
       * @default true
       */
     verbose: boolean;
+    /**
+     * Only run tests whose names are listed here.
+     * Omit this option to run all tests.
+     */
+    include: string[];
+    /**
+     * Skip tests whose names are listed here.
+     */
+    exclude: string[];
 }>;
 
 /**
